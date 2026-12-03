@@ -57,79 +57,6 @@
   }
 }
 
-.cornerBrand {
-  position: fixed;
-  top: 18px;
-  left: 24px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  z-index: 40;
-  cursor: pointer;
-}
-
-.cornerLogo {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius);
-  background: var(--surface-raised);
-  border: 1px solid var(--rule);
-  color: var(--gold);
-  font-family: 'Big Shoulders Display', sans-serif;
-  text-transform: uppercase;
-  font-size: 20px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.28s var(--ease-soft);
-  user-select: none;
-  box-shadow: var(--depth-1);
-  z-index: 40;
-}
-
-.cornerBrand:hover .cornerLogo {
-  background: rgba(203, 184, 158, 0.12);
-  border-color: var(--gold);
-  color: var(--ink);
-  transform: translateY(-1px);
-  box-shadow: var(--depth-2);
-}
-
-.cornerBrand:active .cornerLogo {
-  transform: translateY(1px) scale(0.985);
-  box-shadow: none;
-}
-
-.cornerBrandText {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.cornerBrandTitle {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  transition: color 0.2s ease;
-}
-
-.cornerBrandSub {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--ink-faint);
-}
-
-.cornerBrand:hover .cornerBrandTitle {
-  color: var(--ink);
-}
-
 .page {
   width: 100%;
   max-width: var(--workspace-width);
@@ -391,45 +318,6 @@
   box-shadow: none;
 }
 
-.headerBtn {
-  justify-content: center;
-  flex: 1;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  border-radius: var(--radius);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 6px 14px;
-  font-family: 'Space Grotesk', sans-serif;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.28s var(--ease-soft);
-  box-shadow: var(--depth-1);
-}
-
-.headerBtn:hover {
-  background: var(--surface-raised);
-  transform: translateY(-1px);
-  box-shadow: var(--depth-2);
-}
-
-.headerBtn:active {
-  transform: translateY(1px) scale(0.985);
-  box-shadow: none;
-}
-
-.dangerBtn {
-  flex: 1;
-}
-
-.dangerBtn:hover {
-  color: var(--exam);
-  background-color: var(--exam-dim);
-  border-color: var(--exam-dim);
-}
-
 /* Custom Room Dropdown */
 .roomSelectWrapper {
   position: relative;
@@ -528,11 +416,6 @@
 }
 
 @media (max-width: 768px) {
-  .cornerBrand {
-    top: 16px;
-    left: 16px;
-  }
-
   .layout {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -696,8 +579,7 @@
   }
 }
 .inviteBtn,
-.membersBtn,
-.headerBtn {
+.membersBtn {
   transition: all 0.28s var(--ease-soft);
 }
 

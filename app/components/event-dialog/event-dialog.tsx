@@ -42,7 +42,14 @@ export function EventDialog({ isOpen, onClose, onSave, event, rooms, defaultRoom
       onClose();
     } catch (cause) {
       console.error("Error saving event:", cause);
-      setError("Couldn’t save this event. Your changes are still here. Please try again.");
+      const code = cause && typeof cause === "object" && "code" in cause ? cause.code : undefined;
+      if (event && code === "PGRST116") {
+        setError("The event may have moved or been deleted, or this calendar may not allow edits. Your changes are still here.");
+      } else if (code === "42501") {
+        setError("You don’t have permission to save this event in the selected calendar. Your changes are still here.");
+      } else {
+        setError("Couldn’t save this event. Your changes are still here. Please try again.");
+      }
     } finally {
       setIsSaving(false);
     }

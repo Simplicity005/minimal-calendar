@@ -49,7 +49,10 @@ RESEND_API_KEY=your_resend_api_key
 ```
 
 ### 3. Database Setup
-Execute the following SQL script in your Supabase SQL Editor to generate the necessary tables and enforce Row Level Security (RLS):
+
+If your calendar tables already exist, copy the entire [event editing migration](supabase/migrations/20261125000000_allow_event_edits.sql) into your project's [Supabase SQL Editor](https://supabase.com/dashboard/project/_/sql/new) and click **Run**. You can rerun it if the policy already exists. Members can then edit events in their rooms and move events between rooms they belong to.
+
+For a **new database**, run the setup script below. It drops and recreates the calendar tables.
 
 ```sql
 -- Clean slate (Drops existing tables and their dependent policies)
@@ -141,7 +144,7 @@ $$;
 GRANT EXECUTE ON FUNCTION delete_user_account() TO authenticated;
 ```
 
-For both new and existing databases, run the [event editing migration](supabase/migrations/20261125000000_allow_event_edits.sql) once in the Supabase SQL Editor. It lets members edit events in their rooms and move events between rooms they belong to. Existing databases only need the migration.
+After creating the tables, run the event editing migration linked above.
 
 ### 4. Run the Development Server
 Start the local server:

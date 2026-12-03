@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -25,21 +25,25 @@ const NOTIF_ENABLED_KEY = "align_notif_enabled";
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
+const emptySubscribe = () => () => {};
+const getPushSupport = () =>
+  "Notification" in window &&
+  "serviceWorker" in navigator &&
+  "PushManager" in window;
+
 export function useNotifications() {
-  const [isSupported, setIsSupported] = useState(false);
+  const isSupported = useSyncExternalStore(emptySubscribe, getPushSupport, () => false);
   const [isSubscribed, setIsSubscribed] = useState(false);
-  const [permission, setPermission] = useState<NotificationPermission>("default");
+  const [permission, setPermission] = useState<NotificationPermission>(() =>
+    typeof window !== "undefined" && "Notification" in window ? Notification.permission : "default"
+  );
   const [isLoading, setIsLoading] = useState(false);
 
-  // On mount — detect support and restore persisted subscription state
+  // On mount — restore persisted subscription state
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
+    if (!isSupported) return;
 
-    setIsSupported(true);
     const perm = Notification.permission;
-    setPermission(perm);
-
     if (perm === "granted" && localStorage.getItem(NOTIF_ENABLED_KEY) === "true") {
       // Verify the SW still has an active push subscription
       void navigator.serviceWorker.ready.then(async (reg) => {
@@ -54,7 +58,7 @@ export function useNotifications() {
     } else if (perm !== "granted") {
       localStorage.removeItem(NOTIF_ENABLED_KEY);
     }
-  }, []);
+  }, [isSupported]);
 
   // ── Subscribe ──────────────────────────────────────────────────────────────
   const subscribe = useCallback(async (): Promise<boolean> => {

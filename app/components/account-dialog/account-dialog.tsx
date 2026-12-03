@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Trash2, KeyRound, ChevronRight } from "lucide-react";
+import { Trash2, KeyRound } from "lucide-react";
 import { ChangePasswordDialog } from "../change-password-dialog/change-password-dialog";
 import styles from "./account-dialog.module.css";
 import { usePresence } from "../../hooks/usePresence";

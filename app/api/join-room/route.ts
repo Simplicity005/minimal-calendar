@@ -52,10 +52,10 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ allowed: true });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in /api/join-room:", error);
     return NextResponse.json(
-      { error: error?.message || "Failed to verify room access." },
+      { error: error instanceof Error ? error.message : "Failed to verify room access." },
       { status: 500 }
     );
   }

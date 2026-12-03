@@ -68,9 +68,9 @@ export function ChangePasswordDialog({ isOpen, onClose, userEmail }: Props) {
       setLoading(false);
       setMessage(null);
       setStep("new_password");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMessage({
-        text: err?.message || "Failed to verify current password.",
+        text: err instanceof Error ? err.message : "Failed to verify current password.",
         type: "error",
       });
       setLoading(false);
@@ -114,9 +114,9 @@ export function ChangePasswordDialog({ isOpen, onClose, userEmail }: Props) {
           handleClose();
         }, 1500);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMessage({
-        text: err?.message || "An error occurred while updating password.",
+        text: err instanceof Error ? err.message : "An error occurred while updating password.",
         type: "error",
       });
     } finally {
@@ -143,9 +143,9 @@ export function ChangePasswordDialog({ isOpen, onClose, userEmail }: Props) {
           type: "success",
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMessage({
-        text: err?.message || "Failed to send reset email.",
+        text: err instanceof Error ? err.message : "Failed to send reset email.",
         type: "error",
       });
     } finally {

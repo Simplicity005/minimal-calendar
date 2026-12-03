@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { supabase } from "../../../lib/supabase";
 import type { Room } from "../../types/calendar";
 import styles from "./room-dialog.module.css";
@@ -28,14 +28,16 @@ export function RoomDialog({
   const [mode, setMode] = useState<"rooms" | "create" | "join">(
     rooms.length > 0 ? "rooms" : "create"
   );
+  const [prevOpen, setPrevOpen] = useState(isOpen);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
     if (isOpen) {
       setMode(rooms.length > 0 ? "rooms" : "create");
     }
-  }, [isOpen, rooms.length]);
+  }
 
   const { mounted, closing } = usePresence(isOpen);
   if (!mounted) return null;
@@ -115,7 +117,7 @@ export function RoomDialog({
             "Could not join room. Please check if the invite code is correct or if you are already a member."
           );
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Error joining room:", err);
         alert("Failed to join room. Please check your network connection.");
       }
@@ -179,7 +181,7 @@ export function RoomDialog({
           <div className={styles.roomsListContainer}>
             {rooms.length === 0 ? (
               <div className={styles.emptyRoomsNotice}>
-                <p>You haven't joined any rooms yet.</p>
+                <p>You haven&apos;t joined any rooms yet.</p>
               </div>
             ) : (
               <div className={styles.roomsList}>

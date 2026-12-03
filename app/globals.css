@@ -1,24 +1,3 @@
-@font-face {
-  font-family: "Archivo";
-  src: url("/fonts/Archivo-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Archivo";
-  src: url("/fonts/Archivo-VariableItalic.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: italic;
-}
-
-@font-face {
-  font-family: "Pilcrow Rounded";
-  src: url("/fonts/PilcrowRounded-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-}
-
 /* ── Colour Tokens ───────────────────────────────────────────────────── */
 :root {
   /* Backgrounds */

@@ -1,14 +1,12 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { KeyRound, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import styles from "../page.module.css";
 
 function ResetPasswordContent() {
-  const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -18,7 +16,7 @@ function ResetPasswordContent() {
   // Listen for recovery state or verify session
   useEffect(() => {
     const { data: authListener } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+      async (event) => {
         if (event === "PASSWORD_RECOVERY") {
           console.log("Password recovery session active");
         }
@@ -58,8 +56,8 @@ function ResetPasswordContent() {
         await supabase.auth.signOut();
         setIsSuccess(true);
       }
-    } catch (err: any) {
-      setError(err?.message || "Failed to update password.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to update password.");
       setLoading(false);
     }
   };

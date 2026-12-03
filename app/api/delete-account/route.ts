@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-export async function POST(req: Request) {
+export async function POST() {
   try {
     const cookieStore = await cookies();
     
@@ -93,10 +93,10 @@ export async function POST(req: Request) {
       success: true,
       message: "Account memberships and data cleared.",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Error in /api/delete-account:", err);
     return NextResponse.json(
-      { error: err?.message || "Internal server error." },
+      { error: err instanceof Error ? err.message : "Internal server error." },
       { status: 500 }
     );
   }

@@ -13,33 +13,35 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState<Message>(null);
+  const [message, setMessage] = useState<Message>(() => {
+    if (searchParams.get("deleted") === "true") {
+      return {
+        text: "Your account and all associated data have been permanently deleted.",
+        type: "success",
+      };
+    }
+    if (searchParams.get("reset") === "true") {
+      return {
+        text: "Your password has been updated. Please sign in with your new password.",
+        type: "success",
+      };
+    }
+    return null;
+  });
   const [isCheckingEmail, setIsCheckingEmail] = useState(false);
   const [isWelcomeBack, setIsWelcomeBack] = useState(false);
-  const [isGoodbye, setIsGoodbye] = useState(false);
+  const [isGoodbye, setIsGoodbye] = useState(() => searchParams.get("signed_out") === "true");
   const [welcomeName, setWelcomeName] = useState("");
   const [isFadingOut, setIsFadingOut] = useState(false);
   const pollCredentials = useRef({ email: "", password: "" });
 
   useEffect(() => {
-    if (searchParams.get("signed_out") === "true") {
-      setIsGoodbye(true);
-      const timer = setTimeout(() => {
-        setIsGoodbye(false);
-      }, 2200);
-      return () => clearTimeout(timer);
-    } else if (searchParams.get("deleted") === "true") {
-      setMessage({
-        text: "Your account and all associated data have been permanently deleted.",
-        type: "success",
-      });
-    } else if (searchParams.get("reset") === "true") {
-      setMessage({
-        text: "Your password has been updated. Please sign in with your new password.",
-        type: "success",
-      });
-    }
-  }, [searchParams]);
+    if (!isGoodbye) return;
+    const timer = setTimeout(() => {
+      setIsGoodbye(false);
+    }, 2200);
+    return () => clearTimeout(timer);
+  }, [isGoodbye]);
 
   const signUp = async (email: string, password: string) => {
     setLoading(true);
@@ -191,7 +193,7 @@ function LoginContent() {
                   lineHeight: 1.5,
                 }}
               >
-                We've sent a confirmation link to your email address. Please
+                We&apos;ve sent a confirmation link to your email address. Please
                 click it to verify your account.
               </p>
             </div>

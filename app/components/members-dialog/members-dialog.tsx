@@ -33,22 +33,27 @@ export function MembersDialog({
   onLeaveRoom,
 }: Props) {
   const [selectedRoomId, setSelectedRoomId] = useState<string>("");
+  const [prevOpen, setPrevOpen] = useState(false);
   const [members, setMembers] = useState<MemberInfo[]>([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const sharedRooms = rooms.filter((r) => r.name !== "Personal Calendar");
-    if (activeRoom && activeRoom.name !== "Personal Calendar") {
-      setSelectedRoomId(activeRoom.id);
-    } else if (sharedRooms.length > 0) {
-      setSelectedRoomId(sharedRooms[0].id);
-    } else if (rooms.length > 0) {
-      setSelectedRoomId(rooms[0].id);
+  const sharedRooms = rooms.filter((r) => r.name !== "Personal Calendar");
+  const defaultRoomId =
+    activeRoom && activeRoom.name !== "Personal Calendar"
+      ? activeRoom.id
+      : sharedRooms[0]?.id ?? rooms[0]?.id ?? "";
+
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) {
+      setSelectedRoomId(defaultRoomId);
     }
-  }, [activeRoom, rooms, isOpen]);
+  }
+
+  const effectiveRoomId = selectedRoomId || defaultRoomId;
 
   useEffect(() => {
-    if (!isOpen || !selectedRoomId) return;
+    if (!isOpen || !effectiveRoomId) return;
 
     let isMounted = true;
     const fetchMembers = async () => {
@@ -56,7 +61,7 @@ export function MembersDialog({
       const { data, error } = await supabase
         .from("calendar_members")
         .select("id, user_id, role, joined_at")
-        .eq("calendar_id", selectedRoomId);
+        .eq("calendar_id", effectiveRoomId);
 
       if (isMounted) {
         if (!error && data && data.length > 0) {
@@ -90,12 +95,12 @@ export function MembersDialog({
     return () => {
       isMounted = false;
     };
-  }, [isOpen, selectedRoomId]);
+  }, [isOpen, effectiveRoomId]);
 
   const { mounted, closing } = usePresence(isOpen);
   if (!mounted) return null;
 
-  const currentRoom = rooms.find((r) => r.id === selectedRoomId) || activeRoom || rooms[0];
+  const currentRoom = rooms.find((r) => r.id === effectiveRoomId) || activeRoom || rooms[0];
 
   const getRoleIcon = (role: string) => {
     switch (role.toLowerCase()) {
@@ -148,7 +153,7 @@ export function MembersDialog({
                 <select
                   id="members-room-select"
                   className={styles.select}
-                  value={selectedRoomId}
+                  value={effectiveRoomId}
                   onChange={(e) => setSelectedRoomId(e.target.value)}
                 >
                   {rooms.filter(r => r.name !== "Personal Calendar").map((r) => (

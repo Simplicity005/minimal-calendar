@@ -73,43 +73,6 @@ export default function Home() {
     }
   };
 
-  // Fetch user + rooms
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth <= 1024) {
-        setIsSidebarExpanded(false);
-      }
-      if (window.innerWidth > 768) {
-        setIsMobileOpen(false);
-      }
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    void (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
-        setUserId(user.id);
-        setUserEmail(user.email || "");
-        setUserName(user.user_metadata?.full_name || "");
-        if (!user.user_metadata?.full_name) {
-          setNeedsOnboarding(true);
-        } else {
-          await fetchRooms(user.id);
-        }
-      }
-    })();
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const handleOnboardingComplete = async () => {
-    setNeedsOnboarding(false);
-    if (userId) {
-      await fetchRooms(userId);
-    }
-  };
-
   const fetchRooms = async (currentUserId: string) => {
     const { data, error } = await supabase
       .from("calendar_members")
@@ -132,7 +95,7 @@ export default function Home() {
       // Deduplicate Personal Calendars caused by dev-mode race conditions
       const personalCals = formattedRooms.filter(r => r.name === "Personal Calendar");
       if (personalCals.length > 1) {
-        const [first, ...rest] = personalCals;
+        const [, ...rest] = personalCals;
         const restIds = new Set(rest.map(r => r.id));
         formattedRooms = formattedRooms.filter(r => !restIds.has(r.id));
       }
@@ -169,6 +132,43 @@ export default function Home() {
           return personal || formattedRooms[0];
         });
       }
+    }
+  };
+
+  // Fetch user + rooms
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth <= 1024) {
+        setIsSidebarExpanded(false);
+      }
+      if (window.innerWidth > 768) {
+        setIsMobileOpen(false);
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    void (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUserId(user.id);
+        setUserEmail(user.email || "");
+        setUserName(user.user_metadata?.full_name || "");
+        if (!user.user_metadata?.full_name) {
+          setNeedsOnboarding(true);
+        } else {
+          await fetchRooms(user.id);
+        }
+      }
+    })();
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleOnboardingComplete = async () => {
+    setNeedsOnboarding(false);
+    if (userId) {
+      await fetchRooms(userId);
     }
   };
 
@@ -267,7 +267,7 @@ export default function Home() {
 
   // Close dropdown on outside click
   useEffect(() => {
-    const closeMenu = (e: MouseEvent) => {
+    const closeMenu = () => {
       if (isDropdownOpen) setIsDropdownOpen(false);
     };
     if (isDropdownOpen) document.addEventListener("click", closeMenu);

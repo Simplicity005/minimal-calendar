@@ -135,16 +135,6 @@
   color: var(--ink-dim);
 }
 
-.optionArrow {
-  color: var(--ink-faint);
-  transition: transform 0.15s ease, color 0.15s ease;
-}
-
-.optionCard:hover .optionArrow {
-  color: var(--gold);
-  transform: translateX(2px);
-}
-
 /* Danger Zone */
 .dangerZone {
   display: flex;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { format, isToday } from "date-fns";
 import { Trash2 } from "lucide-react";
 import type { CalendarEvent } from "../../types/calendar";
@@ -24,17 +24,18 @@ export function EventList({
   onEventClick,
 }: Props) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [prevDate, setPrevDate] = useState(selectedDate);
   const [removingId, setRemovingId] = useState<string | null>(null);
+
+  if (prevDate !== selectedDate) {
+    setPrevDate(selectedDate);
+    setIsExpanded(false);
+  }
 
   const handleDelete = (id: string) => {
     setRemovingId(id);
     setTimeout(() => { onDeleteEvent(id); setRemovingId(null); }, 280);
   };
-
-  // Reset expansion when date changes
-  useEffect(() => {
-    setIsExpanded(false);
-  }, [selectedDate]);
 
   const getMetaClass = (type: string) => {
     const t = type.toLowerCase();

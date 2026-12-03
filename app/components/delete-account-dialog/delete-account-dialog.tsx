@@ -35,9 +35,9 @@ export function DeleteAccountDialog({
       setLoading(true);
       setError(null);
       await onConfirmDelete();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Failed to delete account:", err);
-      setError(err?.message || "An error occurred while deleting your account.");
+      setError(err instanceof Error ? err.message : "An error occurred while deleting your account.");
       setLoading(false);
     }
   };

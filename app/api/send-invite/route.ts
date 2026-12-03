@@ -135,10 +135,10 @@ export async function POST(req: Request) {
           recipients: validEmails,
           message: `Automated invite successfully sent to ${validEmails.length} recipient${validEmails.length === 1 ? "" : "s"}!`,
         });
-      } catch (smtpErr: any) {
+      } catch (smtpErr: unknown) {
         console.error("Gmail SMTP dispatch error:", smtpErr);
         return NextResponse.json(
-          { error: `Gmail error: ${smtpErr?.message || "Failed to send via Gmail SMTP"}` },
+          { error: `Gmail error: ${smtpErr instanceof Error ? smtpErr.message : "Failed to send via Gmail SMTP"}` },
           { status: 500 }
         );
       }
@@ -175,10 +175,10 @@ export async function POST(req: Request) {
       recipients: validEmails,
       message: `Automated invite successfully sent to ${validEmails.length} recipient${validEmails.length === 1 ? "" : "s"}!`,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in /api/send-invite:", error);
     return NextResponse.json(
-      { error: error?.message || "Failed to send automated email invite." },
+      { error: error instanceof Error ? error.message : "Failed to send automated email invite." },
       { status: 500 }
     );
   }

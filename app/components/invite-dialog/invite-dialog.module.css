@@ -509,23 +509,6 @@
   box-shadow: none;
 }
 
-.cancelBtn {
-  padding: 7px 14px;
-  border-radius: var(--radius);
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink-dim);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.28s var(--ease-soft);
-}
-
-.cancelBtn:hover {
-  background: var(--surface-raised);
-  color: var(--ink);
-}
-
 .doneButton {
   padding: 8px 20px;
   border: none;

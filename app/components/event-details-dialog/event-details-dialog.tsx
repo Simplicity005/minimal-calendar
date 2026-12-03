@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useState } from "react";
 import { format } from "date-fns";
 import { X, Calendar as CalendarIcon, Clock, AlignLeft, User, Pencil } from "lucide-react";
 import type { CalendarEvent, Room } from "../../types/calendar";
@@ -18,9 +18,11 @@ type Props = {
 
 export function EventDetailsDialog({ event: eventProp, rooms, isOpen, onClose, onEdit, currentUserId }: Props) {
   // Remember the last event so the content stays visible during the exit animation
-  const lastEvent = useRef<CalendarEvent | null>(eventProp);
-  if (eventProp) lastEvent.current = eventProp;
-  const event = eventProp ?? lastEvent.current;
+  const [cachedEvent, setCachedEvent] = useState<CalendarEvent | null>(eventProp);
+  if (eventProp && eventProp !== cachedEvent) {
+    setCachedEvent(eventProp);
+  }
+  const event = eventProp ?? cachedEvent;
 
   const { mounted, closing } = usePresence(isOpen && !!eventProp);
   if (!mounted || !event) return null;
@@ -47,7 +49,7 @@ export function EventDetailsDialog({ event: eventProp, rooms, isOpen, onClose, o
   try {
     const [y, m, d] = event.event_date.split("-").map(Number);
     displayDate = format(new Date(y, m - 1, d), "EEEE, MMMM do, yyyy");
-  } catch (e) {
+  } catch {
     displayDate = event.event_date;
   }
 

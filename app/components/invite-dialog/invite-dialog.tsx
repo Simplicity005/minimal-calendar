@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Copy,
   Check,
@@ -38,9 +38,11 @@ export function InviteDialog({ isOpen, onClose, activeRoom, rooms }: Props) {
 
   // Room access restriction toggle: "anyone" vs "restricted"
   const [accessMode, setAccessMode] = useState<"anyone" | "restricted">("anyone");
+  const [prevOpen, setPrevOpen] = useState(isOpen);
 
-  // Reset state whenever modal opens or closes
-  useEffect(() => {
+  // Reset state whenever modal opens
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
     if (isOpen) {
       setView("main");
       setCopiedCode(false);
@@ -50,7 +52,7 @@ export function InviteDialog({ isOpen, onClose, activeRoom, rooms }: Props) {
       setEmailSentStatus("idle");
       setIsSendingEmail(false);
     }
-  }, [isOpen]);
+  }
 
   const { mounted, closing } = usePresence(isOpen);
   if (!mounted) return null;
@@ -133,7 +135,7 @@ export function InviteDialog({ isOpen, onClose, activeRoom, rooms }: Props) {
       } else {
         alert(data.error || "Failed to send email invites. Please try again.");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Failed to send invites:", err);
       alert("Failed to send automated email invites. Please check your network connection.");
     } finally {
@@ -160,7 +162,7 @@ export function InviteDialog({ isOpen, onClose, activeRoom, rooms }: Props) {
           </div>
         ) : !currentRoom ? (
           <div className={styles.emptyState}>
-            <p>You haven't created or joined any rooms yet.</p>
+            <p>You haven&apos;t created or joined any rooms yet.</p>
             <button className={styles.doneButton} onClick={onClose}>
               Close
             </button>
